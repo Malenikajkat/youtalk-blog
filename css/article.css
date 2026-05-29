@@ -1,0 +1,827 @@
+.article__wrapper {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.article__main {
+  flex: 1;
+  min-width: 0;
+}
+/* === САЙДБАР === */
+.article__sidebar {
+  position: absolute;
+  width: 282px;
+  height: 512px;
+  left: 800px;
+  top: -20px;
+  z-index: 10;
+}
+
+.sidebar__group {
+  position: relative;
+  width: 282px;
+  height: 512px;
+}
+
+.sidebar__rectangle {
+  position: absolute;
+  width: 282px;
+  height: 512px;
+  left: 0;
+  top: 0;
+  background: #E6F0FD;
+  border-radius: 16px;
+  z-index: -1;
+}
+
+.sidebar__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 234px;
+  height: 464px;
+  margin: 24px auto 0;
+}
+
+.card--quote-frame {
+  position: relative;
+  width: 257px;
+  height: 206px;
+  overflow: visible;
+}
+
+.quote__image_yellow {
+  position: absolute;
+  width: 198.73px;
+  height: 200.9px;
+  left: 15px;
+  top: 70px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.quote__image_blue {
+  position: absolute;
+  width: 152.74px;
+  height: 132.15px;
+  left: 50px;
+  top: 20px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.quote__image {
+  position: absolute;
+  width: 257px;
+  height: 257px;
+  left: 0;
+  top: 12px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  object-fit: contain;
+}
+
+.cta__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 234px;
+  height: 162px;
+}
+
+.sidebar__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 12px 16px;
+  text-align: center;
+  width: 234px;
+  height: 48px;
+  background: #E6F0FD;
+  border-radius: 8px;
+  position: relative;
+  z-index: 100;
+}
+
+.sidebar__text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #333333;
+  margin: 0;
+  text-align: center;
+  width: 234px;
+  height: 100px;
+}
+
+.btn--primary {
+  width: 234px;
+  height: 48px;
+  background: #35B3A9;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: white;
+}
+
+.btn--primary:hover {
+  background: #2fa89e;
+}
+
+/* === ОБЁРТКА КАРТОЧКИ ПСИХОЛОГА (ЛИЛИЯ) === */
+.psychologist-card {
+  position: absolute;
+  left: 800px;
+  top: 550px;
+  width: 282px;
+  height: 481px;
+  z-index: 10;
+}
+
+.psychologist-card__shadow {
+  position: absolute;
+  width: 282px;
+  height: 481px;
+  filter: drop-shadow(0px 30px 50px #EFF5FB);
+  z-index: -1;
+}
+
+.psychologist-card__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  gap: 16px;
+  width: 282px;
+  height: 481px;
+  background: #FFFFFF;
+  border: 1px solid #DEDEDE;
+  border-radius: 16px;
+  box-sizing: border-box;
+  left: 480px;
+  top: 140px;
+}
+
+.psychologist-card__photo-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex: none;
+  order: 0;
+}
+
+.psychologist-card__photo-wrapper::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: #C4C4C4;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.psychologist-card__photo {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.psychologist-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 250px;
+  height: 285px;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+}
+
+.psychologist-card__name-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 336px;
+  height: 52px;
+  flex: none;
+  order: 0;
+  margin: 0 auto;
+}
+
+.psychologist-card__name {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  text-align: center;
+  color: #333333;
+  margin: -10px 0 0 0;
+  width: 71px;
+  height: 28px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  transform: translateX(-50px);
+}
+
+.psychologist-card__title {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #333333;
+  margin: -10px 0 0 0;
+  width: 336px;
+  height: 24px;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+  transform: translateX(-50px);
+}
+
+.psychologist-card__meta {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 336px;
+  height: 20px;
+  flex: none;
+  order: 1;
+  margin: 0 auto;
+}
+
+.psychologist-card__experience {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #A2A7B1;
+  margin: -40px 0 0 0;
+  width: 77px;
+  height: 20px;
+  white-space: nowrap;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  transform: translateX(-50px);
+}
+
+.separator-dot {
+  width: 4px;
+  height: 4px;
+  background: #A2A7B1;
+  border-radius: 50%;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+  margin: -40px 0 0 0;
+  transform: translateX(-50px);
+}
+
+.psychologist-card__age {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #A2A7B1;
+  margin: -40px 0 0 0;
+  width: 54px;
+  height: 20px;
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  transform: translateX(-50px);
+}
+
+.psychologist-card__divider {
+  width: 250px;
+  height: 1px;
+  background: #FFFFFF;
+  box-shadow: 0px 1px 0px #DEDEDE;
+  transform: matrix(1, 0, 0, -1, 0, 0);
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  margin: -20px 0 0 0;
+}
+
+.psychologist-card__specialties {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 0;
+  gap: 10px;
+  width: 250px;
+  height: 112px;
+  flex: none;
+  order: 2;
+  align-self: stretch;
+  margin: -20px 0 0 0;
+  transform: translateX(0px);
+}
+
+.psychologist-card__specialties-title {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  width: 336px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.psychologist-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 250px;
+  height: 60px;
+}
+
+.psychologist-card__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: 250px;
+  height: 20px;
+  flex: none;
+}
+
+.psychologist-card__marker {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.psychologist-card__marker::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+
+.psychologist-card__marker::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 6px;
+  top: 6px;
+  background: #03B2A5;
+  border-radius: 50%;
+}
+
+.psychologist-card__item span {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333333;
+  margin: 0;
+  width: 226px;
+  height: 20px;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+}
+
+.btn--psychologist {
+  width: 250px;
+  height: 48px;
+  background: #35B3A9;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: white;
+  flex: none;
+  order: 3;
+  align-self: stretch;
+  flex-grow: 0;
+  margin: 45px 0 0 0;
+}
+
+.btn--psychologist:hover {
+  background: #2fa89e;
+}
+
+.psychologist-card__session-types {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 8px;
+  width: 105px;
+  height: 56px;
+}
+
+.session-tag__value {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+/* === БЛОК "ДАРИТЕ ЗАБОТУ" === */
+.gift-card {
+  position: relative;
+  width: 282px;
+  height: 292px;
+  top: -3900px;
+  left: 1280px;
+  overflow: hidden;
+  border-radius: 16px;
+
+}
+
+.gift-card__background {
+  position: absolute;
+  width: 282px;
+  height: 292px;
+  left: 0;
+  top: 0;
+  background: #2963A3;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+.gift-card__header-image {
+  position: absolute;
+  width: 281px;
+  height: 192px;
+  left: 2px;
+  top: 0;
+  border-radius: 16px 16px 0 0;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.gift-card__title {
+  position: absolute;
+  width: 234px;
+  height: 80px;
+  left: 24px;
+  top: 60px;
+  z-index: 4;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px;
+  text-align: center;
+  color: #FFFFFF;
+  margin: 0;
+  padding: 0;
+}
+
+.gift-card__gift {
+  position: absolute;
+  z-index: 3;
+}
+
+.gift-card__gift--center {
+  width: 167px;
+  height: 159px;
+  left: 57.5px;
+  top: 140px;
+}
+
+.gift-card__gift--left {
+  width: 112px;
+  height: 146px;
+  left: -8px;
+  top: 150px;
+
+}
+
+.gift-card__gift--right {
+  width: 79px;
+  height: 120px;
+  left: 205px;
+  top: 170px;
+}
+
+/* === КАРТОЧКА B2B === */
+.b2b-card {
+  position: absolute;
+  left: 1300px;
+  top: 1600px;
+  width: 282px;
+  height: 304px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.b2b-card__container {
+  position: absolute;
+  width: 282px;
+  height: 304px;
+  background: #FFFFFF;
+  border: 1px solid #DEDEDE;
+  box-shadow: 0px 30px 50px rgba(239, 245, 251, 0.8);
+  border-radius: 24px;
+  z-index: 1;
+}
+
+.b2b-card__content {
+  position: absolute;
+  width: 218px;
+  height: 240px;
+  left: 32px;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.b2b-card__title-group {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.b2b-card__number {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #2963A3;
+  margin: 0;
+}
+
+.b2b-card__subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  color: #2963A3;
+  margin: 0;
+}
+
+.b2b-card__description {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #011632;
+  margin: 0;
+  width: 196px;
+  height: 80px;
+  overflow: hidden;
+}
+
+.b2b-card__price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #333333;
+}
+
+.b2b-card__button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 8px;
+  width: 108px;
+  height: 48px;
+  background: #35B3A9;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.b2b-card__button:hover {
+  background: #2d9c94;
+}
+
+.b2b-card__gift {
+  position: absolute;
+  pointer-events: none;
+}
+
+.b2b-card__gift--large {
+  width: 137px;
+  height: 121px;
+  left: 135px;
+  top: 195px;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.b2b-card__gift--small {
+  width: 112px;
+  height: 106px;
+  left: 166px;
+  top: 210px;
+  object-fit: contain;
+  z-index: 3;
+}
+
+/* === ДЕКОРАТИВНЫЙ ПОЛУКРУГ === */
+.decorative-semicircle {
+  position: absolute;
+  left: 1103px;
+  top: 2500px;
+  width: 686px;
+  height: 606px;
+  z-index: 1;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+/* === РАЗДЕЛИТЕЛЬНАЯ ЛИНИЯ === */
+.divider-line {
+  position: absolute;
+  width: 1200px;
+  height: 0;
+  left: 0px;
+  top: 4990px;
+  border-top: 1px solid #DEDEDE;
+  z-index: 1;
+}
+
+/* === БЛОК "ОТКЛИКАЕТСЯ ПРОБЛЕМА?" === */
+.support-block {
+  position: absolute;
+  left: 0px;
+  top:4990px;
+  width: 348px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  z-index: 2;
+}
+
+.support-block__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 348px;
+  height: 188px;
+}
+
+.support-block__title {
+  width: 348px;
+  height: 112px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 56px;
+  color: #333333;
+  margin: 0;
+}
+
+.support-block__description {
+  width: 327px;
+  height: 52px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: #333333;
+  margin: 0;
+}
+
+.btn--support {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 24px;
+  gap: 10px;
+  width: 238px;
+  height: 60px;
+  background: #16C8BB;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn--support:hover {
+  background: #14b4a8;
+}
+/* === ДЕКОРАТИВНЫЙ БЛОК "РАЗГОВОР" === */
+.conversation-decor {
+  position: absolute;
+  left: 600px;
+  top: 4970px;
+  width: 448.89px;
+  height: 410.15px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.conversation-decor__image {
+  position: absolute;
+  width: 368px;
+  height: 300px;
+  left: 77px;
+  top: 0px;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+/* === ДЕКОРАТИВНЫЙ ПОЛУКРУГ === */
+.decorative-semicircle_top {
+  position: absolute;
+  left: 1500px;
+  top: 5200px;
+  width: 270px;
+  height: 240px;
+
+  z-index: 1;
+  pointer-events: none;
+  object-fit: contain;
+}

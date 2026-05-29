@@ -1,0 +1,165 @@
+/* === ШАПКА === */
+.header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #EFF5FB;
+  position: sticky;
+  top: 0;
+  height: 76px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+/* === ИСПОЛЬЗУЕМ ОБЩИЙ .container === */
+.header .container {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* === ЛЕВАЯ ЧАСТЬ: логотип + меню === */
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* === ЛОГОТИП === */
+.header__logo img {
+  height: 36px;
+  width: auto;
+}
+
+/* === НАВИГАЦИЯ === */
+.nav__list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav__link {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.25px;
+  color: #333333;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.nav__link:hover,
+.nav__link:focus {
+  color: #03B2A5;
+  cursor: pointer;
+}
+
+/* === ВЫПАДАЮЩЕЕ МЕНЮ "МАТЕРИАЛЫ" === */
+.nav__link--dropdown {
+  background: none;
+  border: none;
+  font: inherit;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer; /* Добавлено */
+}
+
+.nav__link--dropdown:focus {
+  outline: 2px solid #03B2A5;
+  outline-offset: 2px;
+}
+
+.nav__arrow {
+  font-size: 10px;
+  transition: transform 0.3s;
+}
+
+.nav__link--dropdown[aria-expanded="true"] .nav__arrow {
+  transform: rotate(180deg);
+}
+
+.nav__submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 8px 0;
+  min-width: 120px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+  list-style: none;
+  z-index: 1001;
+}
+
+.nav__item:hover .nav__submenu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav__submenu a {
+  display: block;
+  padding: 8px 16px;
+  color: #333333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav__submenu a:hover {
+  background: #f5f5f5;
+  color: #03B2A5;
+}
+
+/* === КНОПКА === */
+.header__cta {
+  background: #E3F5F5;
+  color: #03B2A5;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  padding: 14px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+
+.header__cta:hover,
+.header__cta:focus {
+  background: #d0f0ef;
+  cursor: pointer;
+}
+
+/* === БУРГЕР-МЕНЮ === */
+.header__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.header__burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #333;
+  border-radius: 1px;
+  transition: all 0.3s;
+}
+

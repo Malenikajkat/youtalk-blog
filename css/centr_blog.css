@@ -1,0 +1,1102 @@
+/* === СТАТЬЯ === */
+.article__wrapper {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  margin-top: 40px;
+  position: relative;
+}
+
+/* === ЗАГОЛОВОК И МЕТА === */
+.article__header {
+  grid-column: 1;
+  width: 690px;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.article__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 56px;
+  color: #333333;
+  margin: 0 0 20px 0;
+}
+
+.article__meta {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  width: 240px;
+  height: 20px;
+  padding: 0;
+  margin: 0 0 20px 0;
+  list-style: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0;
+}
+
+.article__author,
+.article__date,
+.article__separator {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #494949;
+  margin: 0;
+}
+
+.article__author {
+  width: 152px;
+  height: 20px;
+  flex: none;
+}
+
+.article__separator {
+  width: 4px;
+  height: 20px;
+  text-align: center;
+  flex: none;
+}
+
+.article__date {
+  width: 68px;
+  height: 20px;
+  flex: none;
+}
+
+/* === ИЗОБРАЖЕНИЕ === */
+.article__image {
+  grid-column: 1;
+  width: 690px;
+  height: 331px;
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0 0 24px 0;
+  display: block;
+}
+
+/* === БЛОК "СОДЕРЖАНИЕ" === */
+.article__toc {
+  width: 588px;
+  height: 274px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0px 0 20px 10px;
+}
+
+/* === Заголовок "Содержание" === */
+.article__toc-title {
+  width: 588px;
+  height: 48px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #333333;
+  margin: -10px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+/* === СПИСОК ОГЛАВЛЕНИЯ === */
+.article__toc-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+/* === ПУНКТ 1 — Auto Layout Horizontal (588×48px) === */
+.article__toc-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 588px;
+  height: 48px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+/* === МАРКЕР (Frame + Rectangle + Ellipse) === */
+.article__toc-marker {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.article__toc-marker::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+
+.article__toc-marker::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 8px;
+  top: 8px;
+  background: #03B2A5;
+  border-radius: 50%;
+}
+
+/* === ССЫЛКА В ОГЛАВЛЕНИИ (Пункт 1) — по макету Figma === */
+.article__toc-link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #333333;
+  text-decoration: underline;
+  width: 556px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+/* === ПУНКТ 2 — РОДИТЕЛЬ (в одной строке с маркером) === */
+.article__toc-item--parent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 588px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* === Строка: маркер + текст в одной строке === */
+.article__toc-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 588px;
+  height: 24px;
+}
+
+/* === ССЫЛКА "МАМА ПРИВЕТ!" — на уровне с маркером === */
+.article__toc-row .article__toc-link {
+  width: 556px;
+  height: 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #333333;
+  text-decoration: underline;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* === Подпункты — без маркеров, выравнивание по левому краю === */
+.article__toc-sublist {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 108px;
+  margin-left: 60px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* === Подпункты — стили === */
+.article__toc-link--sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #333333;
+  text-decoration: underline;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  display: flex;
+  align-items: center;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+/* === ЛЕСЕНКА СЛЕВА НАПРАВО: каждый следующий подпункт — на 40px правее === */
+.article__toc-sublist .article__toc-link--sub:nth-child(1) {
+  transform: translateX(0);
+}
+
+.article__toc-sublist .article__toc-link--sub:nth-child(2) {
+  transform: translateX(40px);
+}
+
+.article__toc-sublist .article__toc-link--sub:nth-child(3) {
+  transform: translateX(80px);
+}
+
+.article__toc-sublist .article__toc-link--sub:nth-child(4) {
+  transform: translateX(120px);
+}
+
+/* === ПУНКТ 3 — Auto Layout Horizontal (588×24px) === */
+.article__toc-item3 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 588px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.article__toc-item4 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 588px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+/* === Ширины подпунктов — как в макете === */
+.sub-1 {
+  width: 532px;
+  height: 24px;
+  order: 1;
+  flex-grow: 0;
+}
+
+.sub-2 {
+  width: 516px;
+  height: 24px;
+  order: 2;
+  flex-grow: 0;
+}
+
+.sub-3 {
+  width: 500px;
+  height: 24px;
+  order: 3;
+  flex-grow: 0;
+}
+
+.sub-4 {
+  width: 436px;
+  height: 24px;
+  order: 4;
+  flex-grow: 0;
+}
+
+/* === РАЗДЕЛЫ === */
+.article__section {
+  margin-bottom: 32px;
+}
+
+.article__section h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 16px 0;
+}
+
+.article__section p,
+.article__section ul {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+  margin: 0 0 16px 0;
+}
+
+.article__section ul {
+  padding-left: 20px;
+}
+
+.article__section li {
+  margin: 8px 0;
+}
+
+/* === ВВЕДЕНИЕ === */
+.article__intro {
+  grid-column: 1;
+  width: 690px;
+  height: 192px;
+  margin: 60px 0 32px 0; /* Добавлен отступ сверху */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.article__intro-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #333333;
+  margin: 0;
+  width: 173px;
+  height: 32px;
+  flex: none;
+  text-align: left;
+  align-self: flex-start;
+}
+
+.article__intro-text {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  width: 690px;
+  height: 144px;
+  flex: none;
+  flex-grow: 0;
+  order: 1;
+}
+
+/* === ЦИТАТА С АВТОРОМ === */
+.quote__container {
+  position: relative;
+  width: 690px;
+  height: 162px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  gap: 8px;
+  background: #F3F7FE;
+  border-radius: 16px;
+  font-family: 'Montserrat', sans-serif;
+  z-index: 1;
+  margin: 32px 0;
+}
+
+.quote__decoration {
+  position: absolute;
+  width: 55.78px;
+  height: 36px;
+  left: 24px;
+  top: 24px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.quote__text {
+  width: 642px;
+  height: 72px;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+
+.quote__author {
+  width: 127px;
+  height: 24px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+
+/* === СОВЕТЫ ПО УПРАВЛЕНИЮ ТРЕВОГОЙ === */
+.tips__container {
+  position: relative;
+  width: 690px;
+  height: 256px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 16px;
+  margin: 32px 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.tips__title {
+  width: 463px;
+  height: 32px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #333333;
+  margin: 0;
+  flex: none;
+}
+
+.tip__item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  width: 690px;
+  height: 96px;
+  flex: none;
+  align-self: stretch;
+}
+
+.tip__icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  position: relative;
+}
+
+.tip__circle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 0;
+  top: 0;
+
+  border-radius: 50%;
+}
+
+.tip__circle::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 8px;
+  top: 8px;
+  background: #03B2A5;
+  border-radius: 50%;
+}
+
+.tip__text {
+  width: 658px;
+  height: 96px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  flex: 1;
+}
+/* === БЛОК С ИЗОБРАЖЕНИЕМ И ПОДПИСЬЮ === */
+.image-with-caption {
+  position: relative;
+  width: 691px;
+  height: 365px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 16px;
+  margin: 32px 0; /* Отступ сверху и снизу */
+  z-index: 1;
+}
+
+.image-with-caption__img {
+  width: 690px;
+  height: 331px;
+  object-fit: cover;
+  border-radius: 0;
+  flex: none;
+  order: 0;
+  background: url('img/articles/Rectangle.png'), #CCCCCC;
+}
+
+.image-with-caption__text {
+  width: 460px;
+  height: 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 130%; /* ≈ 18px */
+  letter-spacing: 0.25px;
+  color: #868686;
+  margin: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+/* === ТЕКСТ В БОЛЬШОМ БЛОКЕ КОНТЕНТА === */
+.article__text-wide {
+  width: 691px;
+  height: 96px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  /* Параметры из Figma (Auto Layout) */
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* === ЦИТАТА В ФИОЛЕТОВОМ БЛОКЕ === */
+.quote__frame-purple {
+  position: relative;
+  width: 691px;
+  height: 168px;
+  border-radius: 16px;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.quote__decoration-purple {
+  position: absolute;
+  width: 240px;
+  height: 168px;
+  left: calc(50% - 240px/2);
+  top: calc(50% - 168px/2);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.quote__text-purple {
+  position: absolute;
+  width: 485px;
+  height: 96px;
+  left: 102px;
+  top: 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+}
+
+/* === ТЕКСТ: КЛЮЧЕВАЯ ЗАДАЧА ПСИХОТЕРАПИИ === */
+.article__text-wide:nth-child(3) {
+  width: 691px;
+  height: 96px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  /* Параметры из Figma (Auto Layout) */
+  flex: none;
+  order: 2;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* === РЯД: ИЗОБРАЖЕНИЕ И ТЕКСТ === */
+.image-text-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  gap: 24px;
+  width: 691px;
+  height: 380px;
+  flex: none;
+  order: 3;
+  align-self: stretch;
+  flex-grow: 0;
+  margin-top: 20px; /* Добавлен отступ сверху */
+}
+
+.image-text-row__img {
+  width: 282px;
+  height: 380px;
+  object-fit: cover;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.image-text-row__text {
+  width: 385px;
+  height: 380px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 15;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* === ТЕКСТ: УСТОЙЧИВОСТЬ К СТРЕССУ === */
+.article__text-wide:nth-child(5) {
+  width: 691px;
+  height: 96px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 20px 0 0 0; /* Отступ сверху — 20px, остальные 0 */
+  padding: 0;
+  /* Параметры из Figma (Auto Layout) */
+  flex: none;
+  order: 4;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* === УПРАЖНЕНИЕ: ЖЁЛТЫЙ БЛОК === */
+.exercise-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  gap: 8px;
+  width: 690px;
+  height: 224px;
+  background: #FEFAEC;
+  border-radius: 16px;
+  flex: none;
+  order: 5;
+  flex-grow: 0;
+  margin-top: 20px; /* Добавлен отступ сверху */
+}
+
+.exercise-box__title {
+  width: 134px;
+  height: 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.exercise-box__text {
+  width: 642px;
+  height: 144px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+/* === РЯД: МАЛЕНЬКОЕ ИЗОБРАЖЕНИЕ И ТЕКСТ === */
+.image-text-row.small-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  gap: 24px;
+  width: 691px;
+  height: 174px;
+  flex: none;
+  order: 7;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.image-text-row__img.small {
+  width: 281px;
+  height: 174px;
+  object-fit: cover;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.image-text-row__text {
+  width: 386px;
+  height: 144px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* === ТЕКСТ: УСТОЙЧИВОСТЬ К СТРЕССУ (второй абзац) === */
+.article__text-wide_2 {
+  width: 691px;
+  height: 96px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: -180px 0 0 0; /* Поднимаем на 20px вверх */
+  padding: 0;
+  /* Параметры из Figma (Auto Layout) */
+  flex: none;
+  order: 8;
+  align-self: stretch;
+  flex-grow: 0;
+}
+/* === УПРАЖНЕНИЕ: ОРАНЖЕВЫЙ БЛОК === */
+.exercise-box.orange {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  gap: 8px;
+  width: 690px;
+  height: 224px;
+  background: #FFF3EB;
+  border-radius: 16px;
+  flex: none;
+  order: 9;
+  flex-grow: 0;
+}
+
+/* === ЗАГОЛОВОК УПРАЖНЕНИЯ === */
+.exercise-box__title {
+  width: auto; /* Убрано фиксированное 137px — теперь подстраивается под текст */
+  min-width: 137px;
+  height: 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  white-space: nowrap; /* Гарантирует, что текст не переносится */
+}
+
+/* === ТЕКСТ УПРАЖНЕНИЯ === */
+.exercise-box__text {
+  width: 642px;
+  height: 144px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+/* === ПАРА ИЗОБРАЖЕНИЙ: ГОРИЗОНТАЛЬНЫЙ РЯД === */
+.image-pair-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  gap: 24px;
+  width: 691px;
+  height: 451px;
+  flex: none;
+  order: 10;
+  align-self: stretch;
+  flex-grow: 0;
+  margin-top: 20px; /* Опускаем блок на 20px вниз */
+}
+
+/* === ОДИН ЭЛЕМЕНТ ПАРЫ (левый и правый) === */
+.image-pair-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 24px;
+  width: 333px;
+  height: 451px;
+  flex: none;
+  flex-grow: 0;
+}
+
+/* === ИЗОБРАЖЕНИЕ В ПАРЕ === */
+.image-pair-item__img {
+  width: 333px;
+  height: 235px;
+  object-fit: cover;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+}
+
+/* === ТЕКСТ ПОД ИЗОБРАЖЕНИЕМ === */
+.image-pair-item__text {
+  width: 333px;
+  height: 192px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+/* === ДЕКОРАТИВНЫЙ РАЗДЕЛИТЕЛЬ С МОЛНИЕЙ === */
+.decoration-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 20px 0; /* Отступ сверху и снизу — 20px */
+}
+
+.decoration-divider__img {
+  width: 178.75px;
+  height: 32px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* === ТЕКСТ: КЛЮЧЕВАЯ ЗАДАЧА ПСИХОТЕРАПИИ (после молнии) === */
+.article__text-wide_3 {
+  width: 691px;
+  height: 96px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  /* Параметры из Figma (Auto Layout) */
+  flex: none;
+  order: 12;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* === УПРАЖНЕНИЕ: ЗЕЛЁНЫЙ БЛОК === */
+.exercise-box.green {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  gap: 8px;
+  width: 690px;
+  height: 224px;
+  background: rgba(3, 178, 165, 0.1);
+  border-radius: 16px;
+  flex: none;
+  order: 13;
+  flex-grow: 0;
+  margin: 20px 0 0 0; /* Отступ сверху — 20px */
+}
+
+.exercise-box__title {
+  width: 134px;
+  height: 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.exercise-box__text {
+  width: 642px;
+  height: 144px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+/* === КОНТЕЙНЕР ТЕГОВ === */
+.tags-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 4px;
+  width: 691px;
+  height: 44px;
+  flex: none;
+  order: 14;
+  flex-grow: 0;
+  margin-top: 20px;    /* Отступ сверху — 20px (если нужен) */
+  margin-bottom: 20px; /* Отступ снизу — 20px (после блока) */
+}
+
+/* === СТРОКА ТЕГОВ === */
+.tags-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  gap: 8px;
+  width: 691px;
+  height: 20px;
+  flex: none;
+  flex-grow: 0;
+}
+
+/* === ССЫЛКА-ТЕГ === */
+.tag-link {
+  width: fit-content;
+  height: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #2963A3;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+
+.tag-link:hover {
+  text-decoration: underline;
+}
+
+/* === Разделитель · === */
+.separator {
+  width: 4px;
+  height: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #494949;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+
+/* === КОНТЕЙНЕР ДЛЯ ПОЗИЦИОНИРОВАНИЯ === */
+.exercise-box-container {
+  position: relative;
+  width: 690px;
+  margin: 0 auto; /* если нужно центрировать */
+}
+
+/* === ПОЛУКРУГ СПРАВА (декорация) === */
+.semicircle-decoration {
+  position: absolute;
+  left: 850px;
+  top: -2700px;
+  width: 40%;
+  height: auto;
+  transform: none;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}

@@ -1,0 +1,212 @@
+/* === АДАПТИВНОСТЬ === */
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 40px;
+  }
+
+  .header__left {
+    gap: 24px;
+  }
+
+  .article__wrapper {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: auto;
+  }
+
+  .article__sidebar {
+    position: static;
+    grid-column: 1;
+    margin-top: 40px;
+  }
+
+  .articles-grid--featured {
+    grid-template-columns: 1fr;
+    justify-content: center;
+  }
+
+  .articles-grid--standard {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .filters {
+    justify-content: flex-start;
+  }
+
+  .quote__container,
+  .tips__container {
+    width: 100%;
+    max-width: 690px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .header__left {
+    gap: 16px;
+  }
+
+  .nav__list {
+    gap: 12px;
+  }
+
+  .article__title {
+    font-size: 2rem;
+  }
+
+  .article__image {
+    height: 250px;
+  }
+
+  .article__toc-sublist {
+    margin-left: 40px;
+  }
+
+  .article__toc-sublist .article__toc-link--sub:nth-child(2) {
+    transform: translateX(20px);
+  }
+
+  .article__toc-sublist .article__toc-link--sub:nth-child(3) {
+    transform: translateX(40px);
+  }
+
+  .card--wide,
+  .card--standard {
+    width: 100%;
+  }
+
+  .card--wide {
+    height: auto;
+  }
+
+  .card__image {
+    height: 200px;
+  }
+
+  .card__title {
+    height: auto;
+    -webkit-line-clamp: 2;
+  }
+
+  .card__excerpt {
+    height: auto;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header__left {
+    gap: 12px;
+  }
+
+  .nav__list {
+    gap: 8px;
+  }
+
+  .article__title {
+    font-size: 1.75rem;
+  }
+
+  .article__image {
+    height: 200px;
+    border-radius: 12px;
+  }
+
+  .breadcrumbs,
+  .article__meta {
+    font-size: 0.8125rem;
+  }
+
+  .article__toc-sublist {
+    margin-left: 20px;
+  }
+
+  .article__toc-sublist .article__toc-link--sub:nth-child(2),
+  .article__toc-sublist .article__toc-link--sub:nth-child(3) {
+    transform: translateX(0);
+  }
+
+  .subscribe-form {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .subscribe-form__input {
+    max-width: 100%;
+  }
+
+  .subscribe-form__button img {
+    width: 64px;
+    height: 48px;
+  }
+
+  .footer__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .footer__subscribe {
+    text-align: left;
+  }
+
+  .footer__social {
+    justify-content: flex-start;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+  }
+}
+
+/* === ТЁМНАЯ ТЕМА (опционально) === */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121212;
+    color: #E0E0E0;
+  }
+
+  .header {
+    background: #1E1E1E;
+    border-color: #333;
+  }
+
+  .header__link,
+  .breadcrumbs a {
+    color: #E0E0E0;
+  }
+
+  .footer {
+    background: #0D47A1;
+  }
+
+  .subscribe-form__input {
+    background: #333;
+    color: #FFF;
+  }
+
+  .card--wide,
+  .card--standard {
+    background: #1E1E1E;
+    border-color: #444;
+  }
+
+  .card__title,
+  .card__author,
+  .card__excerpt,
+  .card__date {
+    color: #E0E0E0;
+  }
+}

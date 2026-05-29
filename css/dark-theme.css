@@ -1,0 +1,46 @@
+/* === ТЁМНАЯ ТЕМА === */
+body {
+  background: #121212;
+  color: #E0E0E0;
+}
+
+.header {
+  background: #1E1E1E;
+  border-color: #333;
+}
+
+.header__link,
+.breadcrumbs a,
+.nav__link {
+  color: #E0E0E0;
+}
+
+.footer {
+  background: #0D47A1;
+}
+
+.subscribe-form__input {
+  background: #333;
+  color: #FFF;
+}
+
+.card--wide,
+.card--standard {
+  background: #1E1E1E;
+  border-color: #444;
+}
+
+.card__title,
+.card__author,
+.card__excerpt,
+.card__date {
+  color: #E0E0E0;
+}
+
+.quote__container {
+  background: #2A2A2A;
+}
+
+.tips__container {
+  background: #1E1E1E;
+}

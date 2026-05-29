@@ -1,0 +1,88 @@
+/* === ФИЛЬТРЫ === */
+.filters {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.filter {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid #C1C5CD;
+  border-radius: 24px;
+  background: #F5F5F5;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  min-height: 32px;
+}
+
+.filter__icon {
+  width: 20px;
+  height: 20px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.filter__text {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.filter--active {
+  background: #F9FDFD;
+  border: 2px solid #16C8BB;
+  padding: 5px 7px;
+}
+
+/* === СЕТКА === */
+.articles-grid--featured,
+.articles-grid--standard {
+  width: 100%;
+  margin: 40px 0;
+  list-style: none;
+  display: grid;
+  gap: 24px;
+}
+
+.articles-grid--featured {
+  grid-template-columns: repeat(2, 588px);
+  justify-content: flex-start;
+}
+
+.articles-grid--standard {
+  grid-template-columns: repeat(3, 384px);
+  justify-content: flex-start;
+}
+
+/* === КНОПКА "ЕЩЁ" === */
+.load-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 60px 0 40px;
+}
+
+.btn--load-more {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn--load-more img {
+  width: 182px;
+  height: 48px;
+  max-width: 100%;
+}
